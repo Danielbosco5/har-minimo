@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Transforme um arquivo HAR em um resumo de desempenho para compartilhar com a equipe.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>HAR Mínimo · Daniel Bosco</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="motor.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <nav><a href="https://github.com/Danielbosco5#pentest"><span aria-hidden="true" class="logo"></span>Daniel Bosco</a><a href="https://github.com/Danielbosco5/har-minimo">Código no GitHub ↗</a></nav>
+    <div class="heading">
+      <div>
+        <small>Tráfego HTTP</small>
+        <h1>HAR Mínimo</h1>
+        <p>Transforme um arquivo HAR em um resumo de desempenho para compartilhar com a equipe.</p>
+      </div>
+      <button type="button" id="exportar" class="primary" disabled>Baixar resumo ↓</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="strip">
+    <div class="row">
+      <input id="arquivo" type="file" accept=".har,.json" hidden>
+      <button class="dark" id="abrir">Abrir HAR</button>
+      <button id="exemplo">Usar exemplo</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+  <dl class="metrics" id="metricas"></dl>
+  <section class="panel">
+    <h2>Desempenho por tipo de resposta</h2>
+    <div class="scroller"><table>
+      <thead><tr><th>Tipo</th><th>Requisições</th><th>Mediana</th><th>P95</th><th>4xx / 5xx</th><th>Tamanho conhecido</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table></div>
+    <p class="note">O resumo contém categorias fixas, contagens, tempos e tamanhos. URLs, cookies, cabeçalhos, conteúdos e horários individuais ficam de fora.</p>
+  </section>
+  <details><summary>Como usar e conferir o resultado</summary>
+    <p>Abra um arquivo HAR de até 20 MB. O P95 usa a posição superior mais próxima de 95% na lista de tempos em ordem crescente. Tempos e tamanhos indisponíveis são ignorados. O download gera um resumo JSON agregado para revisão.</p>
+  </details>
+</main>
+<footer><span>Processamento local · Sem envio dos arquivos</span><a href="https://github.com/Danielbosco5/har-minimo#como-usar">Documentação ↗</a></footer>
+</body>
+</html>
